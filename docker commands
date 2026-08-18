@@ -1,0 +1,6 @@
+docker login -u cnu1997
+copy docker token
+docker build -t docker-aug .  [here docker-aug name is docker-aug.jar file]
+docuker tag docker-aug cnu1997/docker-aug:1 [here cnu1997 means docker username and docker-aug:1 means latest name]
+docker run -p 8091:8091 cnu1997/docker-aug:1 [8091 spring port number and 8091 is docker port number
+docker push cnu1997/docker-aug:1
