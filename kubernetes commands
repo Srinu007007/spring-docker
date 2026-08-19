@@ -1,0 +1,111 @@
+https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+https://kubernetes.io/docs/concepts/services-networking/service/
+
+https://kubernetes.io/docs/concepts/configuration/secret/
+
+
+kubectl create secret docker-registry secret-tiger-docker \
+  --docker-email=tiger@acme.example \
+  --docker-username=tiger \
+  --docker-password=pass1234 \
+  --docker-server=my-registry.example:5000
+
+
+
+
+============================================
+commands
+==============================================
+
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl apply -f deployment.yml
+deployment.apps/docker-aug-deployment created
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl get deployments
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+docker-aug-deployment   3/3     3            3           12s
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl get pods
+NAME                                    READY   STATUS    RESTARTS   AGE
+docker-aug-deployment-c8b6766cb-f94tv   1/1     Running   0          21s
+docker-aug-deployment-c8b6766cb-jrtzh   1/1     Running   0          21s
+docker-aug-deployment-c8b6766cb-stdls   1/1     Running   0          21s
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl describe pod docker-aug-deployment-c8b6766cb-f94tv
+Name:             docker-aug-deployment-c8b6766cb-f94tv
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Wed, 19 Aug 2026 15:51:04 +0530
+Labels:           app=docker-aug
+                  pod-template-hash=c8b6766cb
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.14
+IPs:
+  IP:           10.244.0.14
+Controlled By:  ReplicaSet/docker-aug-deployment-c8b6766cb
+Containers:
+  docker-aug-container:
+    Container ID:   docker://776ac0ed1a8b233bc3a9522f0bb323bfa28b64b7caa349dbda5a16347e4e11d8
+    Image:          sherine2024/docker-aug:1
+    Image ID:       docker-pullable://sherine2024/docker-aug@sha256:cf4f8833022c72092d0b764fdafe8ebf483fbbd2d098ebf4ee512fe6f42a8f75
+    Port:           8083/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 19 Aug 2026 15:51:05 +0530
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-j79cm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-j79cm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  38s   default-scheduler  Successfully assigned default/docker-aug-deployment-c8b6766cb-f94tv to minikube
+  Normal  Pulled     37s   kubelet            spec.containers{docker-aug-container}: Container image "sherine2024/docker-aug:1" already present on machine
+  Normal  Created    37s   kubelet            spec.containers{docker-aug-container}: Created container: docker-aug-container
+  Normal  Started    37s   kubelet            spec.containers{docker-aug-container}: Started container docker-aug-container
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl apply -f service
+error: the path "service" does not exist
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl apply -f service.yml
+service/docker-aug-service created
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ kubectl get services
+NAME                 TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+docker-aug-service   LoadBalancer   10.111.146.79   <pending>     80:31582/TCP   9s
+kubernetes           ClusterIP      10.96.0.1       <none>        443/TCP        349d
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ minikube service docker-aug-service
+|-----------|--------------------|-------------|---------------------------|
+| NAMESPACE |        NAME        | TARGET PORT |            URL            |
+|-----------|--------------------|-------------|---------------------------|
+| default   | docker-aug-service |          80 | http://192.168.49.2:31582 |
+|-----------|--------------------|-------------|---------------------------|
+  Opening service default/docker-aug-service in default browser...
+azureadmin@ip-172-31-37-27:~/k8s-workspace$ Opening in existing browser session.
+
+
+
+
