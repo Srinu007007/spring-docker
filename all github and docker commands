@@ -1,0 +1,62 @@
+
+http://localhost:8090/cicd
+
+
+GitHub: https://github.com/Srinu007007/employee-app.git
+
+
+
+
+create a new repository on the command line
+echo "# employee-app" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Srinu007007/employee-app.git
+git push -u origin main
+
+
+
+push an existing repository from the command line
+git remote add origin https://github.com/Srinu007007/employee-app.git
+git branch -M main
+git push -u origin main
+
+
+
+GitHub token: wcf-aug2026
+
+
+
+
+docker login -u cnu1997
+
+dckr_pat_Wx9w5H2RpKJZ1Uz_9ZDODj1ifjU__i
+
+docker login -u cnu1997
+copy docker token
+docker build -t docker-aug .  [here docker-aug name is docker-aug.jar file]
+docuker tag docker-aug cnu1997/docker-aug:1 [here cnu1997 means docker username and docker-aug:1 means latest name]
+docker run -p 8091:8091 cnu1997/docker-aug:1 [8091 spring port number and 8091 is docker port number
+docker push cnu1997/docker-aug:1
+
+
+
+
+
+Jenkins localhost:8080
+open GitHub employee-app
+create pipe line
+slelect pipel line
+enter an item name (employee-app=pipeline)
+click ok
+description this is demp
+
+
+
+
+
+
+
+
